@@ -1,0 +1,32 @@
+{
+  "slug": "matomo",
+  "version": "1.0.0",
+  "name": "Matomo",
+  "category": "Analytics",
+  "summary": "Web analytics that you own.",
+  "description": "Matomo measures the visits, pages, goals and campaigns of your websites, like Google Analytics, but the data stays on your server. Marketing teams and agencies use it to respect privacy laws and own their data.",
+  "licence": "GPL-3.0",
+  "licence_note": "Free to use, change and host, also for business. Some plugins of the Matomo marketplace are paid.",
+  "cpu": 1,
+  "memory_mb": 1024,
+  "disk_gb": 10,
+  "domain_service": "app",
+  "domain_port": 80,
+  "settings": [],
+  "secrets": [
+    {
+      "name": "DB_PASSWORD",
+      "kind": "password"
+    },
+    {
+      "name": "DB_ROOT_PASSWORD",
+      "kind": "password"
+    }
+  ],
+  "url_setting": null,
+  "host_setting": null,
+  "website": "https://matomo.org",
+  "whats_new": "The first version of the template.",
+  "first_steps": "Open the app at once and run the installer: the database is ready, so click on until you make the super user. The first person who opens it does the install. Then add your website and copy the tracking code into it.",
+  "security": false
+}
