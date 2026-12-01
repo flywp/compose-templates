@@ -1,0 +1,65 @@
+services:
+  app:
+    image: ghcr.io/immich-app/immich-server:v3.3.5
+    mem_limit: 2048m
+    restart: unless-stopped
+    expose:
+      - "2283"
+    environment:
+      DB_HOSTNAME: db
+      DB_USERNAME: immich
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_DATABASE_NAME: immich
+      REDIS_HOSTNAME: redis
+      IMMICH_MACHINE_LEARNING_URL: http://ml:3003
+      TZ: UTC
+    volumes:
+      - library:/data
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # Face recognition and smart search.
+  ml:
+    image: ghcr.io/immich-app/immich-machine-learning:v3.3.5
+    mem_limit: 2048m
+    restart: unless-stopped
+    environment:
+      MACHINE_LEARNING_MODEL_REVISION: v2
+    volumes:
+      - model-cache:/cache
+
+  redis:
+    image: valkey/valkey:9.1.3-alpine
+    mem_limit: 128m
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "valkey-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # The PostgreSQL of Immich, with the vector extensions of its search.
+  db:
+    image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0
+    mem_limit: 512m
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: immich
+      POSTGRES_DB: immich
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_INITDB_ARGS: --data-checksums
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U immich -d immich"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  library: {}
+  model-cache: {}
+  db: {}

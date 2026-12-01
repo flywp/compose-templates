@@ -1,0 +1,28 @@
+{
+  "slug": "code-server",
+  "version": "1.0.0",
+  "name": "Code Server",
+  "category": "Developer tools",
+  "summary": "VS Code in the browser.",
+  "description": "Code Server runs VS Code on your server and opens it in the browser. You get the editor, the terminal and extensions on any device. Developers use it to code from anywhere with the power of the server.",
+  "licence": "MIT",
+  "licence_note": "Free to use, change and host, also for business. Some extensions of the Microsoft marketplace are not available: Code Server uses Open VSX.",
+  "cpu": 2,
+  "memory_mb": 2048,
+  "disk_gb": 10,
+  "domain_service": "app",
+  "domain_port": 8080,
+  "settings": [],
+  "secrets": [
+    {
+      "name": "PASSWORD",
+      "kind": "password"
+    }
+  ],
+  "url_setting": null,
+  "host_setting": null,
+  "website": "https://coder.com/docs/code-server",
+  "whats_new": "The first version of the template.",
+  "first_steps": "Open the app and sign in with the password in the environment variable PASSWORD (Environment, Reveal). Your files are in /home/coder. The terminal of the editor runs inside the container, not on the server.",
+  "security": false
+}

@@ -1,0 +1,68 @@
+services:
+  app:
+    image: paperlessngx/paperless-ngx:3.3.2
+    mem_limit: 2048m
+    restart: unless-stopped
+    expose:
+      - "8000"
+    environment:
+      PAPERLESS_URL: ${SITE_URL}
+      PAPERLESS_SECRET_KEY: ${SECRET_KEY}
+      PAPERLESS_REDIS: redis://broker:6379
+      PAPERLESS_DBENGINE: postgresql
+      PAPERLESS_DBHOST: db
+      PAPERLESS_DBNAME: paperless
+      PAPERLESS_DBUSER: paperless
+      PAPERLESS_DBPASS: ${DB_PASSWORD}
+      # The admin is made at the first start: no open sign-up page.
+      PAPERLESS_ADMIN_USER: admin
+      PAPERLESS_ADMIN_MAIL: ${ADMIN_EMAIL}
+      PAPERLESS_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      PAPERLESS_TIME_ZONE: UTC
+      PAPERLESS_OCR_LANGUAGE: eng
+    volumes:
+      - data:/usr/src/paperless/data
+      - media:/usr/src/paperless/media
+      - export:/usr/src/paperless/export
+      - consume:/usr/src/paperless/consume
+    depends_on:
+      db:
+        condition: service_healthy
+      broker:
+        condition: service_healthy
+
+  broker:
+    image: valkey/valkey:9.1.3-alpine
+    mem_limit: 128m
+    restart: unless-stopped
+    volumes:
+      - broker:/data
+    healthcheck:
+      test: ["CMD-SHELL", "valkey-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  db:
+    image: postgres:16.15-alpine
+    mem_limit: 256m
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: paperless
+      POSTGRES_DB: paperless
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U paperless"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  data: {}
+  media: {}
+  export: {}
+  consume: {}
+  broker: {}
+  db: {}

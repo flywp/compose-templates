@@ -1,0 +1,45 @@
+services:
+  # Ollama has no sign-in of its own. Caddy asks for a password before each request.
+  app:
+    image: caddy:2.11.7-alpine
+    mem_limit: 64m
+    restart: unless-stopped
+    expose:
+      - "80"
+    environment:
+      API_PASSWORD: ${API_PASSWORD}
+    entrypoint:
+      - sh
+      - -c
+      - |
+        hash=$$(caddy hash-password --plaintext "$$API_PASSWORD")
+        cat > /etc/caddy/Caddyfile <<EOF
+        :80 {
+          basic_auth {
+            ollama $$hash
+          }
+          reverse_proxy ollama:11434 {
+            header_up Host localhost:11434
+          }
+        }
+        EOF
+        exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
+    depends_on:
+      - ollama
+
+  ollama:
+    image: ollama/ollama:0.40.19
+    mem_limit: 4096m
+    restart: unless-stopped
+    expose:
+      - "11434"
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+      # One model in memory at a time, inside the limit of the service.
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_NUM_PARALLEL: "1"
+    volumes:
+      - models:/root/.ollama
+
+volumes:
+  models: {}
