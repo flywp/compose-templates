@@ -1,0 +1,17 @@
+services:
+  # Appsmith runs its database, cache and web server in this one container.
+  app:
+    image: appsmith/appsmith-ce:v2.7.2
+    mem_limit: 3072m
+    restart: unless-stopped
+    expose:
+      - "80"
+    environment:
+      APPSMITH_ENCRYPTION_PASSWORD: ${ENCRYPTION_PASSWORD}
+      APPSMITH_ENCRYPTION_SALT: ${ENCRYPTION_SALT}
+      APPSMITH_DISABLE_TELEMETRY: "true"
+    volumes:
+      - stacks:/appsmith-stacks
+
+volumes:
+  stacks: {}
