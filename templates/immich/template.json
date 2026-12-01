@@ -1,0 +1,28 @@
+{
+  "slug": "immich",
+  "version": "1.0.0",
+  "name": "Immich",
+  "category": "Productivity and files",
+  "summary": "Back up and browse your photos and videos.",
+  "description": "Immich backs up the photos and videos of your phones and shows them in a timeline, with albums, sharing, face recognition and smart search. Families and teams use it in place of a cloud photo service.",
+  "licence": "AGPL-3.0",
+  "licence_note": "Free to use and host. If you change the code and offer the app to others over the network, you must share your changes under the same licence.",
+  "cpu": 2,
+  "memory_mb": 4736,
+  "disk_gb": 50,
+  "domain_service": "app",
+  "domain_port": 2283,
+  "settings": [],
+  "secrets": [
+    {
+      "name": "DB_PASSWORD",
+      "kind": "password"
+    }
+  ],
+  "url_setting": null,
+  "host_setting": null,
+  "website": "https://immich.app",
+  "whats_new": "The first version of the template.",
+  "first_steps": "Open the app at once and make the admin account: the first person who opens it becomes the admin. Then install the Immich app on your phone and sign in with the address of this app.",
+  "security": false
+}
