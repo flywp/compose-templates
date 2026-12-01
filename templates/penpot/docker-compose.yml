@@ -1,0 +1,91 @@
+services:
+  app:
+    image: penpotapp/frontend:2.19.5
+    mem_limit: 256m
+    restart: unless-stopped
+    expose:
+      - "8080"
+    environment:
+      PENPOT_FLAGS: disable-email-verification enable-login-with-password enable-registration
+      PENPOT_PUBLIC_URI: ${SITE_URL}
+      PENPOT_BACKEND_URI: http://backend:6060
+      PENPOT_EXPORTER_URI: http://exporter:6061
+      PENPOT_HTTP_SERVER_MAX_BODY_SIZE: "367001600"
+      PENPOT_HTTP_SERVER_MAX_MULTIPART_BODY_SIZE: "367001600"
+    volumes:
+      - assets:/opt/data/assets
+    depends_on:
+      - backend
+      - exporter
+
+  backend:
+    image: penpotapp/backend:2.19.5
+    mem_limit: 1536m
+    restart: unless-stopped
+    environment:
+      PENPOT_FLAGS: disable-email-verification enable-login-with-password enable-registration disable-smtp
+      PENPOT_PUBLIC_URI: ${SITE_URL}
+      PENPOT_SECRET_KEY: ${SECRET_KEY}
+      PENPOT_DATABASE_URI: postgresql://db/penpot
+      PENPOT_DATABASE_USERNAME: penpot
+      PENPOT_DATABASE_PASSWORD: ${DB_PASSWORD}
+      PENPOT_REDIS_URI: redis://redis/0
+      PENPOT_OBJECTS_STORAGE_BACKEND: fs
+      PENPOT_OBJECTS_STORAGE_FS_DIRECTORY: /opt/data/assets
+      PENPOT_HTTP_SERVER_MAX_BODY_SIZE: "367001600"
+      PENPOT_HTTP_SERVER_MAX_MULTIPART_BODY_SIZE: "367001600"
+      PENPOT_TELEMETRY_ENABLED: "false"
+    volumes:
+      - assets:/opt/data/assets
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # Exports to PNG, SVG and PDF.
+  exporter:
+    image: penpotapp/exporter:2.19.5
+    mem_limit: 512m
+    restart: unless-stopped
+    environment:
+      PENPOT_PUBLIC_URI: ${SITE_URL}
+      PENPOT_SECRET_KEY: ${SECRET_KEY}
+      PENPOT_INTERNAL_URI: http://app:8080
+      PENPOT_REDIS_URI: redis://redis/0
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  db:
+    image: postgres:16.15-alpine
+    mem_limit: 512m
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: penpot
+      POSTGRES_DB: penpot
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_INITDB_ARGS: --data-checksums
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U penpot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: valkey/valkey:8.1.11-alpine
+    mem_limit: 192m
+    restart: unless-stopped
+    environment:
+      VALKEY_EXTRA_FLAGS: --maxmemory 128mb --maxmemory-policy volatile-lfu
+    healthcheck:
+      test: ["CMD-SHELL", "valkey-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  assets: {}
+  db: {}

@@ -1,0 +1,15 @@
+services:
+  app:
+    image: neosmemo/memos:26.11.0
+    mem_limit: 256m
+    restart: unless-stopped
+    expose:
+      - "5230"
+    environment:
+      MEMOS_PORT: "5230"
+      MEMOS_INSTANCE_URL: ${SITE_URL}
+    volumes:
+      - data:/var/opt/memos
+
+volumes:
+  data: {}

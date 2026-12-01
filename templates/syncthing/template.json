@@ -1,0 +1,28 @@
+{
+  "slug": "syncthing",
+  "version": "1.0.0",
+  "name": "Syncthing",
+  "category": "Productivity and files",
+  "summary": "Sync folders between your devices.",
+  "description": "Syncthing keeps folders the same on your computers, phones and servers, with no cloud in the middle. Each device holds a full copy. People use it to back up and share files between their own devices.",
+  "licence": "MPL-2.0",
+  "licence_note": "Free to use, change and host, also for business. If you share changed files of Syncthing, share their code under the same licence.",
+  "cpu": 1,
+  "memory_mb": 512,
+  "disk_gb": 20,
+  "domain_service": "app",
+  "domain_port": 8384,
+  "settings": [],
+  "secrets": [
+    {
+      "name": "GUI_PASSWORD",
+      "kind": "password"
+    }
+  ],
+  "url_setting": null,
+  "host_setting": null,
+  "website": "https://syncthing.net",
+  "whats_new": "The first version of the template.",
+  "first_steps": "Sign in with the user name admin and the password in the environment variable GUI_PASSWORD (Environment, Reveal). Add your devices with their device IDs. FlyWP publishes no sync port of the server, so the devices connect through the relays of Syncthing: a sync can be slower.",
+  "security": false
+}
