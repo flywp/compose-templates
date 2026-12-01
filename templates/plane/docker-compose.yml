@@ -1,0 +1,201 @@
+services:
+  # The router of Plane: the pages, the API, the live editor and the uploads, on one address.
+  app:
+    image: makeplane/plane-proxy:v1.5.1
+    mem_limit: 128m
+    restart: unless-stopped
+    expose:
+      - "80"
+    environment:
+      APP_DOMAIN: ${SITE_HOST}
+      SITE_ADDRESS: ":80"
+      FILE_SIZE_LIMIT: "5242880"
+      BUCKET_NAME: uploads
+      TRUSTED_PROXIES: 0.0.0.0/0
+    volumes:
+      - proxy-config:/config
+      - proxy-data:/data
+    depends_on:
+      - web
+      - space
+      - admin
+      - live
+      - api
+
+  web:
+    image: makeplane/plane-frontend:v1.5.1
+    mem_limit: 256m
+    restart: unless-stopped
+    depends_on:
+      - api
+
+  space:
+    image: makeplane/plane-space:v1.5.1
+    mem_limit: 256m
+    restart: unless-stopped
+    depends_on:
+      - api
+
+  admin:
+    image: makeplane/plane-admin:v1.5.1
+    mem_limit: 256m
+    restart: unless-stopped
+    depends_on:
+      - api
+
+  live:
+    image: makeplane/plane-live:v1.5.1
+    mem_limit: 256m
+    restart: unless-stopped
+    environment:
+      API_BASE_URL: http://api:8000
+      LIVE_SERVER_SECRET_KEY: ${LIVE_SECRET_KEY}
+      REDIS_URL: redis://redis:6379/
+    depends_on:
+      - api
+
+  api:
+    image: makeplane/plane-backend:v1.5.1
+    mem_limit: 1024m
+    restart: unless-stopped
+    command: ./bin/docker-entrypoint-api.sh
+    environment: &app-env
+      WEB_URL: ${SITE_URL}
+      CORS_ALLOWED_ORIGINS: ${SITE_URL}
+      DEBUG: "0"
+      SECRET_KEY: ${SECRET_KEY}
+      LIVE_SERVER_SECRET_KEY: ${LIVE_SECRET_KEY}
+      DATABASE_URL: postgresql://plane:${DB_PASSWORD}@db:5432/plane
+      REDIS_URL: redis://redis:6379/
+      AMQP_URL: amqp://plane:${MQ_PASSWORD}@mq:5672/plane
+      USE_MINIO: "1"
+      AWS_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: plane
+      AWS_SECRET_ACCESS_KEY: ${STORAGE_PASSWORD}
+      AWS_S3_ENDPOINT_URL: http://storage:9000
+      AWS_S3_BUCKET_NAME: uploads
+      MINIO_ENDPOINT_SSL: "0"
+      FILE_SIZE_LIMIT: "5242880"
+      GUNICORN_WORKERS: "1"
+      # The requests come through the web container of FlyWP and the proxy of Plane.
+      NUM_PROXIES: "2"
+    volumes:
+      - logs-api:/code/plane/logs
+    depends_on:
+      migrator:
+        condition: service_completed_successfully
+
+  worker:
+    image: makeplane/plane-backend:v1.5.1
+    mem_limit: 768m
+    restart: unless-stopped
+    command: ./bin/docker-entrypoint-worker.sh
+    environment:
+      <<: *app-env
+    volumes:
+      - logs-worker:/code/plane/logs
+    depends_on:
+      migrator:
+        condition: service_completed_successfully
+
+  beat-worker:
+    image: makeplane/plane-backend:v1.5.1
+    mem_limit: 256m
+    restart: unless-stopped
+    command: ./bin/docker-entrypoint-beat.sh
+    environment:
+      <<: *app-env
+    volumes:
+      - logs-beat:/code/plane/logs
+    depends_on:
+      migrator:
+        condition: service_completed_successfully
+
+  # The migrations of the database, at each start.
+  migrator:
+    image: makeplane/plane-backend:v1.5.1
+    mem_limit: 512m
+    restart: "no"
+    command: ./bin/docker-entrypoint-migrator.sh
+    environment:
+      <<: *app-env
+    volumes:
+      - logs-migrator:/code/plane/logs
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mq:
+        condition: service_healthy
+      storage:
+        condition: service_started
+
+  db:
+    image: postgres:15.7-alpine
+    mem_limit: 512m
+    restart: unless-stopped
+    command: postgres -c max_connections=1000
+    environment:
+      POSTGRES_USER: plane
+      POSTGRES_DB: plane
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U plane"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: valkey/valkey:7.2.11-alpine
+    mem_limit: 128m
+    restart: unless-stopped
+    volumes:
+      - redis:/data
+    healthcheck:
+      test: ["CMD-SHELL", "valkey-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mq:
+    image: rabbitmq:3.13.6-management-alpine
+    mem_limit: 512m
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: plane
+      RABBITMQ_DEFAULT_PASS: ${MQ_PASSWORD}
+      RABBITMQ_DEFAULT_VHOST: plane
+    volumes:
+      - mq:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+
+  # The file storage of Plane (S3 API), the image that Plane uses in its own compose file.
+  storage:
+    image: pgsty/silo:RELEASE.2026-09-16T00-00-00Z
+    mem_limit: 256m
+    restart: unless-stopped
+    command: server /export --console-address ":9090"
+    environment:
+      MINIO_ROOT_USER: plane
+      MINIO_ROOT_PASSWORD: ${STORAGE_PASSWORD}
+    volumes:
+      - uploads:/export
+
+volumes:
+  proxy-config: {}
+  proxy-data: {}
+  logs-api: {}
+  logs-worker: {}
+  logs-beat: {}
+  logs-migrator: {}
+  db: {}
+  redis: {}
+  mq: {}
+  uploads: {}
