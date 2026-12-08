@@ -1,0 +1,29 @@
+services:
+  app:
+    image: ghcr.io/openclaw/openclaw:2026.12.4
+    mem_limit: 2048m
+    restart: unless-stopped
+    expose:
+      - "18789"
+    command: ["node", "dist/index.js", "gateway", "--bind", "lan", "--port", "18789"]
+    environment:
+      HOME: /home/node
+      OPENCLAW_HOME: /home/node
+      OPENCLAW_STATE_DIR: /home/node/.openclaw
+      OPENCLAW_CONFIG_PATH: /home/node/.openclaw/openclaw.json
+      OPENCLAW_CONFIG_DIR: /home/node/.openclaw
+      OPENCLAW_WORKSPACE_DIR: /home/node/.openclaw/workspace
+      OPENCLAW_GATEWAY_PORT: "18789"
+      # The token that opens the dashboard and the gateway.
+      OPENCLAW_GATEWAY_TOKEN: ${GATEWAY_TOKEN}
+      OPENCLAW_DISABLE_BONJOUR: "1"
+      TZ: UTC
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - state:/home/node/.openclaw
+      - auth:/home/node/.config/openclaw
+
+volumes:
+  state: {}
+  auth: {}
