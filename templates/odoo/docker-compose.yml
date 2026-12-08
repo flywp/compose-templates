@@ -1,0 +1,41 @@
+services:
+  app:
+    image: odoo:20.0-20261203
+    mem_limit: 1536m
+    restart: unless-stopped
+    expose:
+      - "8069"
+    # The requests come through the web container of FlyWP.
+    command: ["--proxy-mode"]
+    environment:
+      HOST: db
+      PORT: "5432"
+      USER: odoo
+      PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - data:/var/lib/odoo
+      - addons:/mnt/extra-addons
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16.16-alpine
+    mem_limit: 512m
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  data: {}
+  addons: {}
+  db: {}
