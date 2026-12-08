@@ -1,0 +1,45 @@
+services:
+  # Prometheus has no sign-in of its own. Caddy asks for a password before each request.
+  app:
+    image: caddy:2.11.9-alpine
+    mem_limit: 64m
+    restart: unless-stopped
+    expose:
+      - "80"
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    entrypoint:
+      - sh
+      - -c
+      - |
+        hash=$$(caddy hash-password --plaintext "$$ADMIN_PASSWORD")
+        cat > /etc/caddy/Caddyfile <<EOF
+        :80 {
+          basic_auth {
+            admin $$hash
+          }
+          reverse_proxy prometheus:9090
+        }
+        EOF
+        exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
+    depends_on:
+      - prometheus
+
+  prometheus:
+    image: prom/prometheus:v3.16.0
+    mem_limit: 1024m
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=15d
+      - --web.external-url=${SITE_URL}
+    expose:
+      - "9090"
+    volumes:
+      - config:/etc/prometheus
+      - data:/prometheus
+
+volumes:
+  config: {}
+  data: {}
