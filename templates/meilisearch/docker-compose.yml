@@ -1,0 +1,16 @@
+services:
+  app:
+    image: getmeili/meilisearch:v1.60.0
+    mem_limit: 1024m
+    restart: unless-stopped
+    expose:
+      - "7700"
+    environment:
+      MEILI_MASTER_KEY: ${MASTER_KEY}
+      MEILI_ENV: production
+      MEILI_NO_ANALYTICS: "true"
+    volumes:
+      - data:/meili_data
+
+volumes:
+  data: {}
