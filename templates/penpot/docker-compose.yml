@@ -6,7 +6,7 @@ services:
     expose:
       - "8080"
     environment:
-      PENPOT_FLAGS: disable-email-verification enable-login-with-password enable-registration
+      PENPOT_FLAGS: disable-email-verification enable-login-with-password enable-registration disable-admin-console
       PENPOT_PUBLIC_URI: ${SITE_URL}
       PENPOT_BACKEND_URI: http://backend:6060
       PENPOT_EXPORTER_URI: http://exporter:6061
@@ -23,7 +23,7 @@ services:
     mem_limit: 1536m
     restart: unless-stopped
     environment:
-      PENPOT_FLAGS: disable-email-verification enable-login-with-password enable-registration disable-smtp
+      PENPOT_FLAGS: disable-email-verification enable-login-with-password enable-registration disable-smtp disable-admin-console
       PENPOT_PUBLIC_URI: ${SITE_URL}
       PENPOT_SECRET_KEY: ${SECRET_KEY}
       PENPOT_DATABASE_URI: postgresql://db/penpot
