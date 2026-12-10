@@ -1,0 +1,22 @@
+services:
+  app:
+    image: grafana/grafana:13.3.2
+    mem_limit: 512m
+    restart: unless-stopped
+    expose:
+      - "3000"
+    environment:
+      GF_SERVER_ROOT_URL: ${SITE_URL}
+      GF_SERVER_DOMAIN: ${SITE_HOST}
+      # The admin is made at the first start: no default password.
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      GF_SECURITY_SECRET_KEY: ${SECRET_KEY}
+      GF_SECURITY_COOKIE_SECURE: "true"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    volumes:
+      - data:/var/lib/grafana
+
+volumes:
+  data: {}
