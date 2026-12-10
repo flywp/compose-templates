@@ -1,0 +1,66 @@
+services:
+  app:
+    image: ghcr.io/danny-avila/librechat:v0.8.7
+    mem_limit: 1024m
+    restart: unless-stopped
+    expose:
+      - "3080"
+    # CREDS_IV is 16 bytes as hex: the first 32 characters of a secret of FlyWP.
+    entrypoint:
+      - sh
+      - -c
+      - |
+        export CREDS_IV=$$(printf '%s' "$$CREDS_IV_SOURCE" | cut -c1-32)
+        exec npm run backend
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3080"
+      NODE_ENV: production
+      DOMAIN_CLIENT: ${SITE_URL}
+      DOMAIN_SERVER: ${SITE_URL}
+      MONGO_URI: mongodb://db:27017/LibreChat
+      CREDS_KEY: ${CREDS_KEY}
+      CREDS_IV_SOURCE: ${CREDS_IV_SOURCE}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
+      # The requests come through the web container of FlyWP.
+      TRUST_PROXY: "1"
+      ALLOW_EMAIL_LOGIN: "true"
+      ALLOW_REGISTRATION: "true"
+      ALLOW_SOCIAL_LOGIN: "false"
+      # Each person adds the key of their own AI provider in the chat.
+      OPENAI_API_KEY: user_provided
+      ANTHROPIC_API_KEY: user_provided
+      GOOGLE_KEY: user_provided
+      # The search of messages needs Meilisearch: this template has no Meilisearch.
+      SEARCH: "false"
+      NO_INDEX: "true"
+    volumes:
+      - images:/app/client/public/images
+      - uploads:/app/uploads
+      - logs:/app/api/logs
+      - data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # MongoDB is only on the private network of the app.
+  db:
+    image: mongo:8.0.20
+    mem_limit: 512m
+    restart: unless-stopped
+    command: mongod --noauth --bind_ip_all
+    volumes:
+      - db:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  images: {}
+  uploads: {}
+  logs: {}
+  data: {}
+  db: {}

@@ -1,0 +1,43 @@
+{
+  "slug": "paperless-ngx",
+  "version": "1.0.0",
+  "name": "Paperless-ngx",
+  "category": "Productivity and files",
+  "summary": "Scan, index and search your paper documents.",
+  "description": "Paperless-ngx turns scanned documents and PDFs into a searchable archive. It reads the text with OCR and sorts each document by tags, correspondents and types. Homes and small offices use it to go paperless.",
+  "licence": "GPL-3.0",
+  "licence_note": "Free to use, change and host, also for business. If you share a changed version, share its code under the same licence.",
+  "cpu": 2,
+  "memory_mb": 2432,
+  "disk_gb": 10,
+  "domain_service": "app",
+  "domain_port": 8000,
+  "settings": [
+    {
+      "name": "ADMIN_EMAIL",
+      "label": "Admin email",
+      "rule": "email",
+      "help": "The email of the admin user. The user name is admin and the password is in the environment variable ADMIN_PASSWORD."
+    }
+  ],
+  "secrets": [
+    {
+      "name": "SECRET_KEY",
+      "kind": "hex-32"
+    },
+    {
+      "name": "DB_PASSWORD",
+      "kind": "password"
+    },
+    {
+      "name": "ADMIN_PASSWORD",
+      "kind": "password"
+    }
+  ],
+  "url_setting": "SITE_URL",
+  "host_setting": null,
+  "website": "https://docs.paperless-ngx.com",
+  "whats_new": "The first version of the template.",
+  "first_steps": "Sign in with the user name admin and the password in the environment variable ADMIN_PASSWORD (Environment, Reveal). Change the password in Paperless-ngx: a change of the variable later does not change it. Upload documents in the browser or by email.",
+  "security": false
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "twenty",
+  "version": "1.0.0",
+  "name": "Twenty",
+  "category": "Business",
+  "summary": "A modern open source CRM.",
+  "description": "Twenty is a CRM for companies, people and deals, with custom objects, views, workflows and an API. Sales and startup teams use it in place of Salesforce or HubSpot.",
+  "licence": "AGPL-3.0",
+  "licence_note": "Free to use and host. If you change the code and offer the app to others over the network, you must share your changes under the same licence. A few enterprise files have their own licence.",
+  "cpu": 2,
+  "memory_mb": 2432,
+  "disk_gb": 5,
+  "domain_service": "app",
+  "domain_port": 3000,
+  "settings": [],
+  "secrets": [
+    {
+      "name": "APP_SECRET",
+      "kind": "hex-32"
+    },
+    {
+      "name": "DB_PASSWORD",
+      "kind": "password"
+    }
+  ],
+  "url_setting": "SITE_URL",
+  "host_setting": null,
+  "website": "https://twenty.com",
+  "whats_new": "The first version of the template.",
+  "first_steps": "The first start runs the migrations and takes a few minutes. Then open the app at once and sign up: the first account makes the workspace and becomes its admin. Then invite your team.",
+  "security": false
+}

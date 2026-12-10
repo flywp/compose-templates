@@ -1,0 +1,59 @@
+services:
+  # The app, the admin dashboard and the backend on one address: /, /admin and /backend.
+  app:
+    image: hoppscotch/hoppscotch:2026.11.1
+    mem_limit: 1024m
+    restart: unless-stopped
+    expose:
+      - "80"
+    environment: &hopp-env
+      DATABASE_URL: postgresql://hoppscotch:${DB_PASSWORD}@db:5432/hoppscotch
+      DATA_ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      ENABLE_SUBPATH_BASED_ACCESS: "true"
+      TRUST_PROXY: "true"
+      WHITELISTED_ORIGINS: ${SITE_URL}
+      REDIRECT_URL: ${SITE_URL}
+      VITE_BASE_URL: ${SITE_URL}
+      VITE_SHORTCODE_BASE_URL: ${SITE_URL}
+      VITE_ADMIN_URL: ${SITE_URL}/admin
+      VITE_BACKEND_GQL_URL: ${SITE_URL}/backend/graphql
+      VITE_BACKEND_WS_URL: wss://${SITE_HOST}/backend/graphql
+      VITE_BACKEND_API_URL: ${SITE_URL}/backend/v1
+      PROXY_APP_URL: https://proxy.hoppscotch.io
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  # The migrations of the database, at each start.
+  migrate:
+    image: hoppscotch/hoppscotch:2026.11.1
+    mem_limit: 512m
+    restart: "no"
+    entrypoint:
+      - sh
+      - -c
+      - cd /dist/backend && npx prisma migrate deploy
+    environment:
+      <<: *hopp-env
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16.16-alpine
+    mem_limit: 256m
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: hoppscotch
+      POSTGRES_DB: hoppscotch
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hoppscotch -d hoppscotch"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db: {}

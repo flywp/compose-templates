@@ -1,0 +1,23 @@
+{
+  "slug": "uptime-kuma",
+  "version": "1.0.0",
+  "name": "Uptime Kuma",
+  "category": "Monitoring",
+  "summary": "Watch your websites and services, get an alert when one is down.",
+  "description": "Uptime Kuma checks your websites, APIs, ports and containers at an interval, and sends an alert by email, Slack, Telegram and many more when one is down. Teams use it for status pages and uptime alerts.",
+  "licence": "MIT",
+  "licence_note": "Free to use, change and host, also for business.",
+  "cpu": 1,
+  "memory_mb": 512,
+  "disk_gb": 2,
+  "domain_service": "app",
+  "domain_port": 3001,
+  "settings": [],
+  "secrets": [],
+  "url_setting": null,
+  "host_setting": null,
+  "website": "https://uptime.kuma.pet",
+  "whats_new": "The first version of the template.",
+  "first_steps": "Open the app at once: choose the embedded database, then make the admin account. The first person who opens it becomes the admin. Then add your first monitor.",
+  "security": false
+}

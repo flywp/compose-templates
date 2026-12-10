@@ -1,0 +1,24 @@
+services:
+  app:
+    image: syncthing/syncthing:2.1.6
+    mem_limit: 512m
+    restart: unless-stopped
+    expose:
+      - "8384"
+    # The web interface asks for a password: set it before Syncthing starts.
+    entrypoint:
+      - sh
+      - -c
+      - |
+        /bin/entrypoint.sh /bin/syncthing generate --gui-user=admin --gui-password="$$GUI_PASSWORD"
+        exec /bin/entrypoint.sh /bin/syncthing
+    environment:
+      GUI_PASSWORD: ${GUI_PASSWORD}
+      PUID: "1000"
+      PGID: "1000"
+      STGUIADDRESS: 0.0.0.0:8384
+    volumes:
+      - data:/var/syncthing
+
+volumes:
+  data: {}

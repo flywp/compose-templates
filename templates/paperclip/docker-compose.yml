@@ -1,0 +1,41 @@
+services:
+  app:
+    image: ghcr.io/paperclipai/paperclip:2026.1207.0
+    mem_limit: 2048m
+    restart: unless-stopped
+    expose:
+      - "3100"
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3100"
+      SERVE_UI: "true"
+      DATABASE_URL: postgres://paperclip:${DB_PASSWORD}@db:5432/paperclip
+      PAPERCLIP_DEPLOYMENT_MODE: authenticated
+      PAPERCLIP_DEPLOYMENT_EXPOSURE: public
+      PAPERCLIP_PUBLIC_URL: ${SITE_URL}
+      BETTER_AUTH_SECRET: ${AUTH_SECRET}
+    volumes:
+      - data:/paperclip
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17.12-alpine
+    mem_limit: 512m
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: paperclip
+      POSTGRES_DB: paperclip
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U paperclip -d paperclip"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  data: {}
+  db: {}

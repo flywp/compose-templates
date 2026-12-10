@@ -1,0 +1,28 @@
+{
+  "slug": "openclaw",
+  "version": "1.0.0",
+  "name": "OpenClaw",
+  "category": "AI",
+  "summary": "A personal AI agent that works in your chat apps.",
+  "description": "OpenClaw is a self-hosted AI agent gateway: it connects AI models to WhatsApp, Telegram, Slack, Discord and more, and runs tasks with tools, skills and a workspace. People use it as a personal assistant that they own.",
+  "licence": "MIT",
+  "licence_note": "Free to use, change and host, also for business. The AI providers bill you for their API.",
+  "cpu": 2,
+  "memory_mb": 2048,
+  "disk_gb": 5,
+  "domain_service": "app",
+  "domain_port": 18789,
+  "settings": [],
+  "secrets": [
+    {
+      "name": "GATEWAY_TOKEN",
+      "kind": "hex-32"
+    }
+  ],
+  "url_setting": null,
+  "host_setting": null,
+  "website": "https://openclaw.ai",
+  "whats_new": "The first version of the template.",
+  "first_steps": "Open the dashboard and sign in with the token in the environment variable GATEWAY_TOKEN (Environment, Reveal). Then add the key of your AI provider and connect a chat app in the dashboard, or run onboarding in the container: node dist/index.js onboard.",
+  "security": false
+}

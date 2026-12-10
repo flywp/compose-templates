@@ -1,0 +1,74 @@
+services:
+  app:
+    image: activepieces/activepieces:0.94.0
+    mem_limit: 2048m
+    restart: unless-stopped
+    expose:
+      - "80"
+    # AP_ENCRYPTION_KEY is 16 bytes as hex: the first 32 characters of a secret of FlyWP.
+    command:
+      - sh
+      - -c
+      - |
+        export AP_ENCRYPTION_KEY=$$(printf '%s' "$$ENCRYPTION_KEY_SOURCE" | cut -c1-32)
+        exec ./docker-entrypoint.sh
+    environment:
+      AP_FRONTEND_URL: ${SITE_URL}
+      AP_ENVIRONMENT: prod
+      AP_CONTAINER_TYPE: WORKER_AND_APP
+      AP_EXECUTION_MODE: UNSANDBOXED
+      AP_ENGINE_EXECUTABLE_PATH: dist/packages/engine/main.js
+      ENCRYPTION_KEY_SOURCE: ${ENCRYPTION_KEY_SOURCE}
+      AP_JWT_SECRET: ${JWT_SECRET}
+      AP_POSTGRES_HOST: db
+      AP_POSTGRES_PORT: "5432"
+      AP_POSTGRES_DATABASE: activepieces
+      AP_POSTGRES_USERNAME: activepieces
+      AP_POSTGRES_PASSWORD: ${DB_PASSWORD}
+      AP_REDIS_HOST: redis
+      AP_REDIS_PORT: "6379"
+      AP_WEBHOOK_TIMEOUT_SECONDS: "30"
+      AP_TRIGGER_DEFAULT_POLL_INTERVAL: "5"
+      AP_FLOW_TIMEOUT_SECONDS: "600"
+      AP_TELEMETRY_ENABLED: "false"
+      AP_TEMPLATES_SOURCE_URL: https://cloud.activepieces.com/api/v1/flow-templates
+    volumes:
+      - cache:/usr/src/app/cache
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  db:
+    image: pgvector/pgvector:0.8.0-pg14
+    mem_limit: 512m
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: activepieces
+      POSTGRES_DB: activepieces
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U activepieces"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:8.12.0-alpine
+    mem_limit: 256m
+    restart: unless-stopped
+    volumes:
+      - redis:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  cache: {}
+  db: {}
+  redis: {}

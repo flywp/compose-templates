@@ -1,0 +1,14 @@
+services:
+  app:
+    image: henrygd/beszel:0.21.2
+    mem_limit: 256m
+    restart: unless-stopped
+    expose:
+      - "8090"
+    environment:
+      APP_URL: ${SITE_URL}
+    volumes:
+      - data:/beszel_data
+
+volumes:
+  data: {}

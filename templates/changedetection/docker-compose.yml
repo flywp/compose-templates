@@ -1,0 +1,17 @@
+services:
+  app:
+    image: dgtlmoon/changedetection.io:0.71.1
+    mem_limit: 512m
+    restart: unless-stopped
+    expose:
+      - "5000"
+    environment:
+      BASE_URL: ${SITE_URL}
+      # The requests come through the web container of FlyWP.
+      USE_X_SETTINGS: "1"
+      USE_X_SETTINGS_TRUSTED_PROXIES: 10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
+    volumes:
+      - data:/datastore
+
+volumes:
+  data: {}

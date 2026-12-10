@@ -1,0 +1,32 @@
+{
+  "slug": "appsmith",
+  "version": "1.0.0",
+  "name": "Appsmith",
+  "category": "Developer tools",
+  "summary": "Build internal tools on your data, with little code.",
+  "description": "Appsmith builds admin panels, dashboards and internal tools with drag-and-drop widgets and a little JavaScript. It connects to databases and APIs. Teams use it to give staff simple screens on top of their data.",
+  "licence": "Apache-2.0",
+  "licence_note": "Free to use, change and host, also for business. This is the Community Edition: some features need a paid licence from Appsmith.",
+  "cpu": 2,
+  "memory_mb": 3072,
+  "disk_gb": 10,
+  "domain_service": "app",
+  "domain_port": 80,
+  "settings": [],
+  "secrets": [
+    {
+      "name": "ENCRYPTION_PASSWORD",
+      "kind": "password"
+    },
+    {
+      "name": "ENCRYPTION_SALT",
+      "kind": "password"
+    }
+  ],
+  "url_setting": null,
+  "host_setting": null,
+  "website": "https://www.appsmith.com",
+  "whats_new": "The first version of the template.",
+  "first_steps": "The first start takes a few minutes. Then open the app at once and make the account: the first person who opens it becomes the admin. In the admin settings you can turn off sign-up for others.",
+  "security": false
+}
