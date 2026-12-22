@@ -43,6 +43,8 @@ services:
       start_period: 1m
 
   # The settings of Plausible for ClickHouse on a small server: fewer logs, a small cache, one thread.
+  # The small thread pools keep ClickHouse under a process limit: with the default pools it starts
+  # about 660 threads, and it crashes when the limit is lower.
   events-settings:
     image: clickhouse/clickhouse-server:24.12.6.70-alpine
     mem_limit: 64m
@@ -73,7 +75,16 @@ services:
         <clickhouse><listen_host>0.0.0.0</listen_host></clickhouse>
         EOF
         cat > /config.d/low-resources.xml <<'EOF'
-        <clickhouse><mark_cache_size>524288000</mark_cache_size></clickhouse>
+        <clickhouse>
+          <mark_cache_size>524288000</mark_cache_size>
+          <background_schedule_pool_size>16</background_schedule_pool_size>
+          <background_buffer_flush_schedule_pool_size>1</background_buffer_flush_schedule_pool_size>
+          <background_message_broker_schedule_pool_size>1</background_message_broker_schedule_pool_size>
+          <background_distributed_schedule_pool_size>1</background_distributed_schedule_pool_size>
+          <background_move_pool_size>1</background_move_pool_size>
+          <background_fetches_pool_size>1</background_fetches_pool_size>
+          <background_common_pool_size>2</background_common_pool_size>
+        </clickhouse>
         EOF
         cat > /users.d/default-profile-low-resources-overrides.xml <<'EOF'
         <clickhouse>

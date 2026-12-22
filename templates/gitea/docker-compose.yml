@@ -1,0 +1,51 @@
+services:
+  app:
+    image: gitea/gitea:28.2.0
+    mem_limit: 512m
+    restart: unless-stopped
+    expose:
+      - "3000"
+    environment:
+      USER_UID: "1000"
+      USER_GID: "1000"
+      GITEA__database__DB_TYPE: postgres
+      GITEA__database__HOST: db:5432
+      GITEA__database__NAME: gitea
+      GITEA__database__USER: gitea
+      GITEA__database__PASSWD: ${DB_PASSWORD}
+      GITEA__server__DOMAIN: ${SITE_HOST}
+      GITEA__server__ROOT_URL: ${SITE_URL}/
+      GITEA__server__HTTP_PORT: "3000"
+      # FlyWP publishes no port of the server: Git works over HTTPS, not SSH.
+      GITEA__server__DISABLE_SSH: "true"
+      GITEA__server__START_SSH_SERVER: "false"
+      # No install page for a visitor: the settings come from this file.
+      GITEA__security__INSTALL_LOCK: "true"
+      GITEA__security__SECRET_KEY: ${SECRET_KEY}
+      GITEA__security__INTERNAL_TOKEN: ${INTERNAL_TOKEN}
+      GITEA__security__REVERSE_PROXY_TRUSTED_PROXIES: "*"
+    volumes:
+      - data:/data
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16.15-alpine
+    mem_limit: 256m
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: gitea
+      POSTGRES_DB: gitea
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gitea"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  data: {}
+  db: {}

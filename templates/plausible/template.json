@@ -1,6 +1,6 @@
 {
   "slug": "plausible",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "Plausible Community Edition",
   "category": "Analytics",
   "summary": "Privacy-friendly web analytics.",
@@ -30,7 +30,7 @@
   "url_setting": "SITE_URL",
   "host_setting": null,
   "website": "https://plausible.io/self-hosted-web-analytics",
-  "whats_new": "The first version of the template.",
+  "whats_new": "Fixes the deploy: ClickHouse (the events service) started about 660 threads and could crash under the process limit of the server, so the deploy stopped. It now starts about 90 threads.",
   "first_steps": "Open the app at once and make the first account: the first person who registers becomes the owner. After that, only people that you invite can register.",
   "security": false
 }

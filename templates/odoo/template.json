@@ -1,0 +1,28 @@
+{
+  "slug": "odoo",
+  "version": "1.0.0",
+  "name": "Odoo",
+  "category": "Business",
+  "summary": "Business apps: CRM, sales, invoicing, inventory and more.",
+  "description": "Odoo is a suite of business apps: CRM, sales, invoicing, accounting, inventory, website, projects and many more, on one database. Small and medium businesses use it as their ERP.",
+  "licence": "LGPL-3.0",
+  "licence_note": "Odoo Community is free to use, change and host, also for business. Odoo Enterprise apps need a paid subscription from Odoo.",
+  "cpu": 2,
+  "memory_mb": 2048,
+  "disk_gb": 10,
+  "domain_service": "app",
+  "domain_port": 8069,
+  "settings": [],
+  "secrets": [
+    {
+      "name": "DB_PASSWORD",
+      "kind": "password"
+    }
+  ],
+  "url_setting": null,
+  "host_setting": null,
+  "website": "https://www.odoo.com",
+  "whats_new": "The first version of the template.",
+  "first_steps": "Open the app at once and make the database: set a master password, the database name, and the email and password of the admin. The first person who opens it does this. Keep the master password: it protects the database manager.",
+  "security": false
+}

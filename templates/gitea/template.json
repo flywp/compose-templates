@@ -1,0 +1,36 @@
+{
+  "slug": "gitea",
+  "version": "1.0.0",
+  "name": "Gitea",
+  "category": "Developer tools",
+  "summary": "Git hosting with issues, pull requests and CI.",
+  "description": "Gitea hosts Git repositories with issues, pull requests, a package registry and Actions for CI. It is light and fast. Teams use it to keep their code on their own server.",
+  "licence": "MIT",
+  "licence_note": "Free to use, change and host, also for business.",
+  "cpu": 1,
+  "memory_mb": 768,
+  "disk_gb": 10,
+  "domain_service": "app",
+  "domain_port": 3000,
+  "settings": [],
+  "secrets": [
+    {
+      "name": "DB_PASSWORD",
+      "kind": "password"
+    },
+    {
+      "name": "SECRET_KEY",
+      "kind": "hex-32"
+    },
+    {
+      "name": "INTERNAL_TOKEN",
+      "kind": "hex-32"
+    }
+  ],
+  "url_setting": "SITE_URL",
+  "host_setting": "SITE_HOST",
+  "website": "https://about.gitea.com",
+  "whats_new": "The first version of the template.",
+  "first_steps": "Open the app at once and register: the first account becomes the admin. Anyone who knows the address can register later too: in Site Administration you can limit this. Clone and push over HTTPS. SSH is off, because FlyWP publishes no port of the server.",
+  "security": false
+}

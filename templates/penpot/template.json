@@ -1,0 +1,32 @@
+{
+  "slug": "penpot",
+  "version": "1.0.1",
+  "name": "Penpot",
+  "category": "Productivity and files",
+  "summary": "Design and prototype together, in the browser.",
+  "description": "Penpot is a design and prototyping tool for designers and developers. It works with open standards such as SVG and CSS, and teams edit the same file at the same time. Teams use it in place of a cloud design tool.",
+  "licence": "MPL-2.0",
+  "licence_note": "Free to use, change and host, also for business. If you share changed files of Penpot, share their code under the same licence.",
+  "cpu": 2,
+  "memory_mb": 3008,
+  "disk_gb": 10,
+  "domain_service": "app",
+  "domain_port": 8080,
+  "settings": [],
+  "secrets": [
+    {
+      "name": "SECRET_KEY",
+      "kind": "base64-64"
+    },
+    {
+      "name": "DB_PASSWORD",
+      "kind": "password"
+    }
+  ],
+  "url_setting": "SITE_URL",
+  "host_setting": null,
+  "website": "https://penpot.app",
+  "whats_new": "Fixes the start of Penpot 2.19: the app showed \"Penpot can't start yet\" because the new admin console of Penpot was on, with no admin console service. The template now turns it off.",
+  "first_steps": "Open the app and register your account. Penpot sends no email in this template, so an account works at once. Anyone who knows the address can register too.",
+  "security": false
+}

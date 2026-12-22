@@ -1,0 +1,23 @@
+services:
+  app:
+    image: mintplexlabs/anythingllm:1.18.0
+    mem_limit: 2048m
+    restart: unless-stopped
+    expose:
+      - "3001"
+    environment:
+      SERVER_PORT: "3001"
+      STORAGE_DIR: /app/server/storage
+      # A password for the whole app: no open page for a visitor.
+      AUTH_TOKEN: ${ADMIN_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      DISABLE_TELEMETRY: "true"
+    volumes:
+      - storage:/app/server/storage
+      - hotdir:/app/collector/hotdir
+      - outputs:/app/collector/outputs
+
+volumes:
+  storage: {}
+  hotdir: {}
+  outputs: {}

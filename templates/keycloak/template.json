@@ -1,0 +1,32 @@
+{
+  "slug": "keycloak",
+  "version": "1.0.0",
+  "name": "Keycloak",
+  "category": "Security and networking",
+  "summary": "Single sign-on and identity for your apps.",
+  "description": "Keycloak adds sign-in, single sign-on and user management to your apps with OpenID Connect and SAML. It connects to LDAP and social logins. Teams use it to give their users one account for all their apps.",
+  "licence": "Apache-2.0",
+  "licence_note": "Free to use, change and host, also for business.",
+  "cpu": 1,
+  "memory_mb": 1280,
+  "disk_gb": 2,
+  "domain_service": "app",
+  "domain_port": 8080,
+  "settings": [],
+  "secrets": [
+    {
+      "name": "DB_PASSWORD",
+      "kind": "password"
+    },
+    {
+      "name": "ADMIN_PASSWORD",
+      "kind": "password"
+    }
+  ],
+  "url_setting": "SITE_URL",
+  "host_setting": null,
+  "website": "https://www.keycloak.org",
+  "whats_new": "The first version of the template.",
+  "first_steps": "Open /admin and sign in with the user name admin and the password in the environment variable ADMIN_PASSWORD (Environment, Reveal). This admin is temporary: make a permanent admin user in the master realm, then delete the temporary one.",
+  "security": false
+}

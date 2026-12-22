@@ -1,0 +1,36 @@
+{
+  "slug": "postiz",
+  "version": "1.0.0",
+  "name": "Postiz",
+  "category": "Email and marketing",
+  "summary": "Schedule and publish posts to your social networks.",
+  "description": "Postiz schedules and publishes posts to X, LinkedIn, Instagram, Facebook, TikTok, YouTube and many more from one calendar, with a team, analytics and an AI assistant. Marketing teams and creators use it in place of Buffer or Hootsuite.",
+  "licence": "AGPL-3.0",
+  "licence_note": "Free to use and host. If you change the code and offer the app to others over the network, you must share your changes under the same licence.",
+  "cpu": 2,
+  "memory_mb": 3712,
+  "disk_gb": 10,
+  "domain_service": "app",
+  "domain_port": 5000,
+  "settings": [],
+  "secrets": [
+    {
+      "name": "JWT_SECRET",
+      "kind": "hex-32"
+    },
+    {
+      "name": "DB_PASSWORD",
+      "kind": "password"
+    },
+    {
+      "name": "TEMPORAL_DB_PASSWORD",
+      "kind": "password"
+    }
+  ],
+  "url_setting": "SITE_URL",
+  "host_setting": null,
+  "website": "https://postiz.com",
+  "whats_new": "The first version of the template.",
+  "first_steps": "The first start sets up the workflow engine and takes a few minutes. Then open the app at once and sign up: the first account becomes the admin. Anyone who knows the address can sign up later too. Each social network needs the keys of its own developer app: this version of the template sets none.",
+  "security": false
+}

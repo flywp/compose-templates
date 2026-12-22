@@ -1,0 +1,28 @@
+{
+  "slug": "prometheus",
+  "version": "1.0.0",
+  "name": "Prometheus",
+  "category": "Monitoring",
+  "summary": "Collect and query the metrics of your systems.",
+  "description": "Prometheus collects metrics from your servers, apps and exporters at an interval, stores them as time series and runs alert rules on them. Teams use it with Grafana to watch their systems.",
+  "licence": "Apache-2.0",
+  "licence_note": "Free to use, change and host, also for business.",
+  "cpu": 1,
+  "memory_mb": 1088,
+  "disk_gb": 10,
+  "domain_service": "app",
+  "domain_port": 80,
+  "settings": [],
+  "secrets": [
+    {
+      "name": "ADMIN_PASSWORD",
+      "kind": "password"
+    }
+  ],
+  "url_setting": "SITE_URL",
+  "host_setting": null,
+  "website": "https://prometheus.io",
+  "whats_new": "The first version of the template.",
+  "first_steps": "Sign in with the user name admin and the password in the environment variable ADMIN_PASSWORD (Environment, Reveal). Prometheus collects its own metrics at the start. Add your targets in /etc/prometheus/prometheus.yml (the config volume), then restart the app.",
+  "security": false
+}

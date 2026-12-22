@@ -1,0 +1,32 @@
+{
+  "slug": "hoppscotch",
+  "version": "1.0.0",
+  "name": "Hoppscotch",
+  "category": "Developer tools",
+  "summary": "An API client for REST, GraphQL and WebSocket.",
+  "description": "Hoppscotch is an API development tool: you build and send REST, GraphQL, WebSocket and other requests, save them in collections and share them with your team. Developers use it in place of Postman.",
+  "licence": "MIT",
+  "licence_note": "The Community Edition is free to use, change and host, also for business.",
+  "cpu": 1,
+  "memory_mb": 1792,
+  "disk_gb": 2,
+  "domain_service": "app",
+  "domain_port": 80,
+  "settings": [],
+  "secrets": [
+    {
+      "name": "ENCRYPTION_KEY",
+      "kind": "password"
+    },
+    {
+      "name": "DB_PASSWORD",
+      "kind": "password"
+    }
+  ],
+  "url_setting": "SITE_URL",
+  "host_setting": "SITE_HOST",
+  "website": "https://hoppscotch.io",
+  "whats_new": "The first version of the template.",
+  "first_steps": "The app works at once in the browser. For team sign-in, open /admin and follow the onboarding: set up a sign-in method (email with an SMTP server, GitHub, Google or Microsoft). The first person who signs in to /admin becomes the admin.",
+  "security": false
+}

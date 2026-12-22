@@ -1,0 +1,36 @@
+{
+  "slug": "chatwoot",
+  "version": "1.0.0",
+  "name": "Chatwoot",
+  "category": "Communication",
+  "summary": "Customer support inbox for chat, email and social.",
+  "description": "Chatwoot brings live chat on your website, email, WhatsApp, Facebook, Telegram and more into one shared inbox for your team, with canned replies, automation and reports. Support teams use it in place of Intercom or Zendesk.",
+  "licence": "MIT",
+  "licence_note": "The Community Edition is free to use, change and host, also for business. The enterprise features need a paid licence from Chatwoot.",
+  "cpu": 2,
+  "memory_mb": 2432,
+  "disk_gb": 10,
+  "domain_service": "app",
+  "domain_port": 3000,
+  "settings": [],
+  "secrets": [
+    {
+      "name": "SECRET_KEY_BASE",
+      "kind": "hex-32"
+    },
+    {
+      "name": "DB_PASSWORD",
+      "kind": "password"
+    },
+    {
+      "name": "REDIS_PASSWORD",
+      "kind": "password"
+    }
+  ],
+  "url_setting": "SITE_URL",
+  "host_setting": null,
+  "website": "https://www.chatwoot.com",
+  "whats_new": "The first version of the template.",
+  "first_steps": "The first start prepares the database and takes a few minutes. Then open the app at once and make the admin account on the onboarding page: the first person who opens it becomes the admin. This version of the template sets no SMTP server, so Chatwoot sends no email.",
+  "security": false
+}

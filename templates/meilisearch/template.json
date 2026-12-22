@@ -1,0 +1,28 @@
+{
+  "slug": "meilisearch",
+  "version": "1.0.0",
+  "name": "Meilisearch",
+  "category": "Databases",
+  "summary": "A fast search engine for your apps, with an API.",
+  "description": "Meilisearch is a search engine with an API: it indexes your documents and answers search queries in milliseconds, with typo tolerance, filters, facets and vector search. Developers use it to add search to their apps and websites.",
+  "licence": "MIT",
+  "licence_note": "The Community Edition is free to use, change and host, also for business. The Enterprise Edition features are under the Business Source License.",
+  "cpu": 1,
+  "memory_mb": 1024,
+  "disk_gb": 10,
+  "domain_service": "app",
+  "domain_port": 7700,
+  "settings": [],
+  "secrets": [
+    {
+      "name": "MASTER_KEY",
+      "kind": "hex-32"
+    }
+  ],
+  "url_setting": null,
+  "host_setting": null,
+  "website": "https://www.meilisearch.com",
+  "whats_new": "The first version of the template.",
+  "first_steps": "Use the master key in the environment variable MASTER_KEY (Environment, Reveal) to call the API, for example GET /keys to get the search and admin API keys. Give your apps those keys, not the master key.",
+  "security": false
+}

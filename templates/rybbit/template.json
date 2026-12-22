@@ -1,0 +1,40 @@
+{
+  "slug": "rybbit",
+  "version": "1.0.0",
+  "name": "Rybbit",
+  "category": "Analytics",
+  "summary": "Privacy-friendly web analytics with sessions and funnels.",
+  "description": "Rybbit measures the visits of your websites without cookies, with real-time dashboards, sessions, funnels, goals, journeys and web vitals. Teams use it as a privacy-friendly alternative to Google Analytics.",
+  "licence": "AGPL-3.0",
+  "licence_note": "Free to use and host. If you change the code and offer the app to others over the network, you must share your changes under the same licence.",
+  "cpu": 2,
+  "memory_mb": 3584,
+  "disk_gb": 10,
+  "domain_service": "app",
+  "domain_port": 80,
+  "settings": [],
+  "secrets": [
+    {
+      "name": "AUTH_SECRET",
+      "kind": "hex-32"
+    },
+    {
+      "name": "DB_PASSWORD",
+      "kind": "password"
+    },
+    {
+      "name": "EVENTS_PASSWORD",
+      "kind": "password"
+    },
+    {
+      "name": "REDIS_PASSWORD",
+      "kind": "password"
+    }
+  ],
+  "url_setting": "SITE_URL",
+  "host_setting": null,
+  "website": "https://rybbit.com",
+  "whats_new": "The first version of the template.",
+  "first_steps": "Open the app at once and sign up: the first account becomes the admin. Anyone who knows the address can sign up later too. Then add your website and copy the tracking script into it.",
+  "security": false
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "anythingllm",
+  "version": "1.0.0",
+  "name": "AnythingLLM",
+  "category": "AI",
+  "summary": "Chat with your documents through AI.",
+  "description": "AnythingLLM turns your documents, websites and notes into a private knowledge base that you can chat with. It connects to many AI providers and vector databases. Teams use it to ask questions about their own files.",
+  "licence": "MIT",
+  "licence_note": "Free to use, change and host, also for business. The AI providers bill you for their API.",
+  "cpu": 1,
+  "memory_mb": 2048,
+  "disk_gb": 5,
+  "domain_service": "app",
+  "domain_port": 3001,
+  "settings": [],
+  "secrets": [
+    {
+      "name": "ADMIN_PASSWORD",
+      "kind": "password"
+    },
+    {
+      "name": "JWT_SECRET",
+      "kind": "hex-32"
+    }
+  ],
+  "url_setting": null,
+  "host_setting": null,
+  "website": "https://anythingllm.com",
+  "whats_new": "The first version of the template.",
+  "first_steps": "Open the app and sign in with the password in the environment variable ADMIN_PASSWORD (Environment, Reveal). Pick an AI provider and add its key. For more than one user, turn on multi-user mode in the settings and make the admin account.",
+  "security": false
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "beszel",
+  "version": "1.0.0",
+  "name": "Beszel",
+  "category": "Monitoring",
+  "summary": "Light server monitoring with history and alerts.",
+  "description": "Beszel shows the CPU, memory, disk, network and Docker container use of your servers, with history and alerts. A small agent on each server sends the data to this hub. Teams use it as a simple server monitor.",
+  "licence": "MIT",
+  "licence_note": "Free to use, change and host, also for business.",
+  "cpu": 1,
+  "memory_mb": 256,
+  "disk_gb": 2,
+  "domain_service": "app",
+  "domain_port": 8090,
+  "settings": [],
+  "secrets": [],
+  "url_setting": "SITE_URL",
+  "host_setting": null,
+  "website": "https://beszel.dev",
+  "whats_new": "The first version of the template.",
+  "first_steps": "Open the app at once and make the admin account: the first person who opens it becomes the admin. Then add a system: the hub shows the command that installs the agent on that server.",
+  "security": false
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "linkwarden",
+  "version": "1.0.0",
+  "name": "Linkwarden",
+  "category": "Productivity and files",
+  "summary": "Save, archive and share your bookmarks.",
+  "description": "Linkwarden saves your links with a copy of each page as a screenshot, a PDF and a readable view, so a page stays when the website changes. Collections and tags keep it in order. Teams use it to share their reading and research.",
+  "licence": "AGPL-3.0",
+  "licence_note": "Free to use and host. If you change the code and offer the app to others over the network, you must share your changes under the same licence.",
+  "cpu": 1,
+  "memory_mb": 2304,
+  "disk_gb": 10,
+  "domain_service": "app",
+  "domain_port": 3000,
+  "settings": [],
+  "secrets": [
+    {
+      "name": "NEXTAUTH_SECRET",
+      "kind": "hex-32"
+    },
+    {
+      "name": "MEILI_MASTER_KEY",
+      "kind": "hex-32"
+    },
+    {
+      "name": "DB_PASSWORD",
+      "kind": "password"
+    }
+  ],
+  "url_setting": "SITE_URL",
+  "host_setting": null,
+  "website": "https://linkwarden.app",
+  "whats_new": "The first version of the template.",
+  "first_steps": "Open the app at once and register: the first account becomes the admin. Anyone who knows the address can register later too. Then add the browser extension and sign in with the address of this app.",
+  "security": false
+}

@@ -1,0 +1,81 @@
+services:
+  app:
+    image: twentycrm/twenty:v2.71.0
+    mem_limit: 1024m
+    restart: unless-stopped
+    expose:
+      - "3000"
+    environment:
+      NODE_PORT: "3000"
+      PG_DATABASE_URL: postgres://twenty:${DB_PASSWORD}@db:5432/twenty
+      SERVER_URL: ${SITE_URL}
+      REDIS_URL: redis://redis:6379
+      STORAGE_TYPE: local
+      APP_SECRET: ${APP_SECRET}
+    volumes:
+      - storage:/app/packages/twenty-server/.local-storage
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail http://localhost:3000/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # The background jobs. The app runs the migrations and the cron jobs.
+  worker:
+    image: twentycrm/twenty:v2.71.0
+    mem_limit: 768m
+    restart: unless-stopped
+    command: ["yarn", "worker:prod"]
+    environment:
+      NODE_PORT: "3000"
+      PG_DATABASE_URL: postgres://twenty:${DB_PASSWORD}@db:5432/twenty
+      SERVER_URL: ${SITE_URL}
+      REDIS_URL: redis://redis:6379
+      STORAGE_TYPE: local
+      APP_SECRET: ${APP_SECRET}
+      DISABLE_DB_MIGRATIONS: "true"
+      DISABLE_CRON_JOBS_REGISTRATION: "true"
+    volumes:
+      - storage:/app/packages/twenty-server/.local-storage
+    depends_on:
+      app:
+        condition: service_healthy
+
+  db:
+    image: postgres:16.16-alpine
+    mem_limit: 512m
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: twenty
+      POSTGRES_DB: twenty
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U twenty -d twenty"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:8.8.5-alpine
+    mem_limit: 128m
+    restart: unless-stopped
+    command: ["redis-server", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - redis:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  storage: {}
+  db: {}
+  redis: {}

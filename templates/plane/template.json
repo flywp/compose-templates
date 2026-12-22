@@ -1,0 +1,44 @@
+{
+  "slug": "plane",
+  "version": "1.0.0",
+  "name": "Plane",
+  "category": "Productivity and files",
+  "summary": "Project management: issues, cycles and pages.",
+  "description": "Plane tracks the work of a team with issues, cycles, modules and pages, in list, board and calendar views. Software and product teams use it in place of Jira or Linear.",
+  "licence": "AGPL-3.0",
+  "licence_note": "Free to use and host. If you change the code and offer the app to others over the network, you must share your changes under the same licence.",
+  "cpu": 2,
+  "memory_mb": 5120,
+  "disk_gb": 10,
+  "domain_service": "app",
+  "domain_port": 80,
+  "settings": [],
+  "secrets": [
+    {
+      "name": "SECRET_KEY",
+      "kind": "password"
+    },
+    {
+      "name": "LIVE_SECRET_KEY",
+      "kind": "password"
+    },
+    {
+      "name": "DB_PASSWORD",
+      "kind": "password"
+    },
+    {
+      "name": "MQ_PASSWORD",
+      "kind": "password"
+    },
+    {
+      "name": "STORAGE_PASSWORD",
+      "kind": "password"
+    }
+  ],
+  "url_setting": "SITE_URL",
+  "host_setting": "SITE_HOST",
+  "website": "https://plane.so",
+  "whats_new": "The first version of the template.",
+  "first_steps": "The first start takes a few minutes. Then open /god-mode at once and make the admin account of the instance: the first person who opens it becomes the admin. Then sign in, make a workspace and invite your team.",
+  "security": false
+}

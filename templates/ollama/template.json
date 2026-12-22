@@ -1,0 +1,28 @@
+{
+  "slug": "ollama",
+  "version": "1.0.0",
+  "name": "Ollama",
+  "category": "AI",
+  "summary": "Run open AI models on your own server.",
+  "description": "Ollama downloads and runs open large language models, such as Llama, Gemma and Qwen, and gives them an API. Teams use it to keep their prompts and data on their own server. It runs on the CPU of the server: small models work best.",
+  "licence": "MIT",
+  "licence_note": "Free to use, change and host, also for business. Each model has its own licence: read it before you use the model.",
+  "cpu": 4,
+  "memory_mb": 4160,
+  "disk_gb": 20,
+  "domain_service": "app",
+  "domain_port": 80,
+  "settings": [],
+  "secrets": [
+    {
+      "name": "API_PASSWORD",
+      "kind": "password"
+    }
+  ],
+  "url_setting": null,
+  "host_setting": null,
+  "website": "https://ollama.com",
+  "whats_new": "The first version of the template.",
+  "first_steps": "The API asks for a sign-in: the user is ollama and the password is in the environment variable API_PASSWORD (Environment, Reveal). Pull a model with a POST to /api/pull, for example {\"model\": \"llama3.2:1b\"}. Then connect a chat app, such as Open WebUI, to the address of this app.",
+  "security": false
+}

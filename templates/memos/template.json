@@ -1,0 +1,23 @@
+{
+  "slug": "memos",
+  "version": "1.0.0",
+  "name": "Memos",
+  "category": "Productivity and files",
+  "summary": "Quick notes in a private timeline.",
+  "description": "Memos is a light note app: you write short notes in Markdown, tag them and find them in a timeline. You can keep each note private or share it. People use it as a private journal or a team scratchpad.",
+  "licence": "MIT",
+  "licence_note": "Free to use, change and host, also for business.",
+  "cpu": 1,
+  "memory_mb": 256,
+  "disk_gb": 2,
+  "domain_service": "app",
+  "domain_port": 5230,
+  "settings": [],
+  "secrets": [],
+  "url_setting": "SITE_URL",
+  "host_setting": null,
+  "website": "https://usememos.com",
+  "whats_new": "The first version of the template.",
+  "first_steps": "Open the app at once and make the account: the first account becomes the admin. Then, in the settings, choose if others can sign up.",
+  "security": false
+}

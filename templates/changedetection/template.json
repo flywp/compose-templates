@@ -1,0 +1,23 @@
+{
+  "slug": "changedetection",
+  "version": "1.0.0",
+  "name": "changedetection.io",
+  "category": "Monitoring",
+  "summary": "Get an alert when a web page changes.",
+  "description": "changedetection.io watches web pages for changes in text, price or stock, and sends an alert by email, Discord, Slack and many more. People use it to track prices, restocks, documentation and competitor pages.",
+  "licence": "Apache-2.0",
+  "licence_note": "Free to use, change and host, also for business.",
+  "cpu": 1,
+  "memory_mb": 512,
+  "disk_gb": 2,
+  "domain_service": "app",
+  "domain_port": 5000,
+  "settings": [],
+  "secrets": [],
+  "url_setting": "SITE_URL",
+  "host_setting": null,
+  "website": "https://changedetection.io",
+  "whats_new": "The first version of the template.",
+  "first_steps": "The app has no password at the start: open it at once, go to Settings and set a password. Then add the pages you want to watch.",
+  "security": false
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "listmonk",
+  "version": "1.0.0",
+  "name": "listmonk",
+  "category": "Email and marketing",
+  "summary": "Newsletters and mailing lists.",
+  "description": "listmonk manages mailing lists and sends newsletters and campaigns to millions of subscribers, through the SMTP servers that you choose. It is a single fast app. Businesses use it in place of a paid newsletter service.",
+  "licence": "AGPL-3.0",
+  "licence_note": "Free to use and host. If you change the code and offer the app to others over the network, you must share your changes under the same licence.",
+  "cpu": 1,
+  "memory_mb": 512,
+  "disk_gb": 5,
+  "domain_service": "app",
+  "domain_port": 9000,
+  "settings": [],
+  "secrets": [
+    {
+      "name": "DB_PASSWORD",
+      "kind": "password"
+    },
+    {
+      "name": "ADMIN_PASSWORD",
+      "kind": "password"
+    }
+  ],
+  "url_setting": null,
+  "host_setting": null,
+  "website": "https://listmonk.app",
+  "whats_new": "The first version of the template.",
+  "first_steps": "Sign in with the user name admin and the password in the environment variable ADMIN_PASSWORD (Environment, Reveal). In Settings, set the Root URL to the address of this app, and add the SMTP server that sends your email.",
+  "security": false
+}

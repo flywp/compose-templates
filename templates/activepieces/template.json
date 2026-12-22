@@ -1,0 +1,36 @@
+{
+  "slug": "activepieces",
+  "version": "1.0.0",
+  "name": "Activepieces",
+  "category": "Automation",
+  "summary": "Automate work across your apps, with no code.",
+  "description": "Activepieces connects hundreds of apps and runs flows on a trigger or a schedule, with AI steps and human approvals. Teams use it as an open source alternative to Zapier.",
+  "licence": "MIT",
+  "licence_note": "The Community Edition is free to use, change and host, also for business. The enterprise features need a paid licence from Activepieces.",
+  "cpu": 1,
+  "memory_mb": 2816,
+  "disk_gb": 5,
+  "domain_service": "app",
+  "domain_port": 80,
+  "settings": [],
+  "secrets": [
+    {
+      "name": "ENCRYPTION_KEY_SOURCE",
+      "kind": "hex-32"
+    },
+    {
+      "name": "JWT_SECRET",
+      "kind": "hex-32"
+    },
+    {
+      "name": "DB_PASSWORD",
+      "kind": "password"
+    }
+  ],
+  "url_setting": "SITE_URL",
+  "host_setting": null,
+  "website": "https://www.activepieces.com",
+  "whats_new": "The first version of the template.",
+  "first_steps": "Open the app at once and make the account: the first person who opens it becomes the admin. Then make your first flow.",
+  "security": false
+}
